@@ -1,8 +1,6 @@
 package online.futuret.expensetracker.ui.navigation
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -17,7 +15,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import online.futuret.expensetracker.ui.addtransaction.AddTransactionScreen
-import online.futuret.expensetracker.ui.transactions.DashboardScreen
+import online.futuret.expensetracker.ui.dashboard.DashboardScreen
 import online.futuret.expensetracker.ui.transactions.TransactionsScreen
 
 

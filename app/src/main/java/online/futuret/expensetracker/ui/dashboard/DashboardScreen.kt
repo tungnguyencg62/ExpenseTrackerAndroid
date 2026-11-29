@@ -1,4 +1,4 @@
-package online.futuret.expensetracker.ui.transactions
+package online.futuret.expensetracker.ui.dashboard
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
