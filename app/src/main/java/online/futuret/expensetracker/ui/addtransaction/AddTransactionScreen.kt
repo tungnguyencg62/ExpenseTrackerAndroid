@@ -31,6 +31,9 @@ fun AddTransactionScreen() {
     var amount by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
     var isExpense by remember { mutableStateOf(true) }
+    var hasAttemptedSave by remember { mutableStateOf(false) }
+
+    val isAmountValid = amount.isNotBlank() && amount.toDoubleOrNull() != null
 
     Column(modifier = Modifier
         .fillMaxSize()
@@ -42,7 +45,11 @@ fun AddTransactionScreen() {
         TransactionTypeToggle(isExpense = isExpense, onTypeChange = { isExpense = it })
         Spacer(modifier = Modifier.height(16.dp))
 
-        AmountField(amount = amount, onAmountChange = { amount = it })
+        AmountField(amount = amount, onAmountChange = {input ->
+            if (input.isEmpty() || input.all { it.isDigit() }) {
+                amount = input
+            }
+        }, isError = hasAttemptedSave && !isAmountValid)
         Spacer(modifier = Modifier.height(8.dp))
 
         NoteField(note = note, onNoteChange = { note = it })
@@ -50,7 +57,11 @@ fun AddTransactionScreen() {
 
         Button(
             onClick = {
-                Log.d("AddTransaction", "Lưu: amount=$amount, note=$note, isExpense=$isExpense")
+                hasAttemptedSave = true
+                if (isAmountValid){
+                    Log.d("AddTransaction", "Lưu: amount=$amount, note=$note, isExpense=$isExpense")
+                }
+
             },
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -62,12 +73,19 @@ fun AddTransactionScreen() {
 @Composable
 fun AmountField(
     amount: String,
-    onAmountChange: (String) -> Unit
+    onAmountChange: (String) -> Unit,
+    isError: Boolean = false
 ) {
     TextField(
         value = amount,
         onValueChange = onAmountChange,
         label = { Text("Số tiền") },
+        isError = isError,
+        supportingText = {
+            if (isError) {
+                Text("Số tiền không hợp lệ")
+            }
+        },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         modifier = Modifier.fillMaxWidth()
     )
