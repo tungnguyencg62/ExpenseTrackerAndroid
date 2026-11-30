@@ -35,46 +35,33 @@ import online.futuret.expensetracker.ui.transactions.AddTransactionViewModel
 fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    var amount by remember { mutableStateOf("") }
-    var note by remember { mutableStateOf("") }
-    var isExpense by remember { mutableStateOf(true) }
-    var hasAttemptedSave by remember { mutableStateOf(false) }
 
-    val isAmountValid = amount.isNotBlank() && amount.toDoubleOrNull() != null
 
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(16.dp)) {
         Text("Thêm giao dịch", style = MaterialTheme.typography.titleLarge)
 
-        // 👇 Dòng TẠM, chỉ để xác nhận ViewModel đã kết nối đúng — sẽ xóa ở Bước 3.5
-        Text(
-            text = "Debug uiState: $uiState",
-            style = MaterialTheme.typography.bodySmall,
-            color = Color.Gray
-        )
+
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        TransactionTypeToggle(isExpense = isExpense, onTypeChange = { isExpense = it })
+        TransactionTypeToggle(isExpense = uiState.isExpense, onTypeChange = { viewModel.onTypeChange(it) })
         Spacer(modifier = Modifier.height(16.dp))
 
-        AmountField(amount = amount, onAmountChange = {input ->
+        AmountField(amount = uiState.amount, onAmountChange = {input ->
             if (input.isEmpty() || input.all { it.isDigit() }) {
-                amount = input
+                viewModel.onAmountChange(input)
             }
-        }, isError = hasAttemptedSave && !isAmountValid)
+        }, isError = uiState.hasAttemptedSave && !uiState.isAmountValid)
         Spacer(modifier = Modifier.height(8.dp))
 
-        NoteField(note = note, onNoteChange = { note = it })
+        NoteField(note = uiState.note, onNoteChange = { viewModel.onNoteChange(it) })
         Spacer(modifier = Modifier.height(24.dp))
 
         Button(
             onClick = {
-                hasAttemptedSave = true
-                if (isAmountValid){
-                    Log.d("AddTransaction", "Lưu: amount=$amount, note=$note, isExpense=$isExpense")
-                }
+                viewModel.onSaveClick()
 
             },
             modifier = Modifier.fillMaxWidth()
