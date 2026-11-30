@@ -17,17 +17,24 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import online.futuret.expensetracker.ui.transactions.AddTransactionViewModel
 
 @Composable
-fun AddTransactionScreen() {
+fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel()) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
     var amount by remember { mutableStateOf("") }
     var note by remember { mutableStateOf("") }
     var isExpense by remember { mutableStateOf(true) }
@@ -39,6 +46,13 @@ fun AddTransactionScreen() {
         .fillMaxSize()
         .padding(16.dp)) {
         Text("Thêm giao dịch", style = MaterialTheme.typography.titleLarge)
+
+        // 👇 Dòng TẠM, chỉ để xác nhận ViewModel đã kết nối đúng — sẽ xóa ở Bước 3.5
+        Text(
+            text = "Debug uiState: $uiState",
+            style = MaterialTheme.typography.bodySmall,
+            color = Color.Gray
+        )
 
         Spacer(modifier = Modifier.height(16.dp))
 
