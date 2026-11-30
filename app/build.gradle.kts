@@ -47,6 +47,8 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.compose.material.icons)
     implementation(libs.navigation.compose)
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.runtime.compose)
 
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
