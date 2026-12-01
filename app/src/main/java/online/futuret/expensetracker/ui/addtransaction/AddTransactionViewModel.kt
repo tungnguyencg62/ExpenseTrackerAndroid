@@ -1,6 +1,5 @@
-package online.futuret.expensetracker.ui.transactions
+package online.futuret.expensetracker.ui.addtransaction
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -8,6 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.FakeTransactionRepository
+import online.futuret.expensetracker.ui.transactions.Transaction
 
 class AddTransactionViewModel: ViewModel() {
 
@@ -32,8 +32,11 @@ class AddTransactionViewModel: ViewModel() {
         _uiState.update { current -> current.copy(hasAttemptedSave = true) }
 
         val current = _uiState.value
-        if (current.isAmountValid){
+        val canSave = current.isAmountValid && current.saveStatus != SaveStatus.Saving
+
+        if (canSave){
             viewModelScope.launch {
+                _uiState.update { current -> current.copy(saveStatus = SaveStatus.Saving) }
                 FakeTransactionRepository.add(
                     Transaction(
                         title = current.note.ifBlank { "Giao dịch" },

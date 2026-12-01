@@ -12,7 +12,7 @@ object FakeTransactionRepository {
     val transactions = _transactions.asStateFlow()
 
     suspend fun add(transaction: Transaction){
-        delay(3000.milliseconds)
+        delay(500.milliseconds)
         _transactions.update { current -> current + transaction }
     }
 }
