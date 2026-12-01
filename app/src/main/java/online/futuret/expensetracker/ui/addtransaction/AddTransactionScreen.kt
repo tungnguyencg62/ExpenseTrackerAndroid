@@ -71,6 +71,15 @@ fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel()) {
             }
 
         }
+        val saveStatus = uiState.saveStatus
+        if (saveStatus is SaveStatus.Error) {
+            Text(
+                text = saveStatus.message,
+                color = MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+        }
     }
 }
 

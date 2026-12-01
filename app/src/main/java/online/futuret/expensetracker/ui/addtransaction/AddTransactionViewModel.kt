@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.FakeTransactionRepository
 import online.futuret.expensetracker.ui.transactions.Transaction
+import java.io.IOException
 
 class AddTransactionViewModel: ViewModel() {
 
@@ -37,16 +38,21 @@ class AddTransactionViewModel: ViewModel() {
         if (canSave){
             viewModelScope.launch {
                 _uiState.update { current -> current.copy(saveStatus = SaveStatus.Saving) }
-                FakeTransactionRepository.add(
-                    Transaction(
-                        title = current.note.ifBlank { "Giao dịch" },
-                        category = "Khác",      // tạm thời hardcode — màn Categories sẽ làm thật ở Giai đoạn 7
-                        date = "Hôm nay",       // tạm thời hardcode — xử lý ngày thật khi có Room (Giai đoạn 5)
-                        amount = "${current.amount}đ",
-                        isExpense = current.isExpense
+                try {
+                    FakeTransactionRepository.add(
+                        Transaction(
+                            title = current.note.ifBlank { "Giao dịch" },
+                            category = "Khác",      // tạm thời hardcode — màn Categories sẽ làm thật ở Giai đoạn 7
+                            date = "Hôm nay",       // tạm thời hardcode — xử lý ngày thật khi có Room (Giai đoạn 5)
+                            amount = "${current.amount}đ",
+                            isExpense = current.isExpense
+                        )
                     )
-                )
-                _uiState.update { AddTransactionUiState() }
+                    _uiState.update { AddTransactionUiState() }
+                }catch (e: IOException){
+                    _uiState.update { current -> current.copy(saveStatus = SaveStatus.Error(e.message ?: "Có lỗi xảy ra")) }
+                }
+
             }
 
         }
