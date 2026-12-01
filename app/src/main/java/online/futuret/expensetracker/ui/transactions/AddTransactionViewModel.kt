@@ -2,9 +2,11 @@ package online.futuret.expensetracker.ui.transactions
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.FakeTransactionRepository
 
 class AddTransactionViewModel: ViewModel() {
@@ -31,16 +33,19 @@ class AddTransactionViewModel: ViewModel() {
 
         val current = _uiState.value
         if (current.isAmountValid){
-            FakeTransactionRepository.add(
-                Transaction(
-                    title = current.note.ifBlank { "Giao dịch" },
-                    category = "Khác",      // tạm thời hardcode — màn Categories sẽ làm thật ở Giai đoạn 7
-                    date = "Hôm nay",       // tạm thời hardcode — xử lý ngày thật khi có Room (Giai đoạn 5)
-                    amount = "${current.amount}đ",
-                    isExpense = current.isExpense
+            viewModelScope.launch {
+                FakeTransactionRepository.add(
+                    Transaction(
+                        title = current.note.ifBlank { "Giao dịch" },
+                        category = "Khác",      // tạm thời hardcode — màn Categories sẽ làm thật ở Giai đoạn 7
+                        date = "Hôm nay",       // tạm thời hardcode — xử lý ngày thật khi có Room (Giai đoạn 5)
+                        amount = "${current.amount}đ",
+                        isExpense = current.isExpense
+                    )
                 )
-            )
-            _uiState.update { AddTransactionUiState() }
+                _uiState.update { AddTransactionUiState() }
+            }
+
         }
     }
 }
