@@ -6,11 +6,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import online.futuret.expensetracker.data.FakeTransactionRepository
-import online.futuret.expensetracker.ui.transactions.Transaction
-import java.io.IOException
+import online.futuret.expensetracker.data.TransactionRepository
 
-class AddTransactionViewModel: ViewModel() {
+class AddTransactionViewModel(private val repository: TransactionRepository) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddTransactionUiState())
     val uiState = _uiState.asStateFlow()
@@ -39,17 +37,14 @@ class AddTransactionViewModel: ViewModel() {
             viewModelScope.launch {
                 _uiState.update { current -> current.copy(saveStatus = SaveStatus.Saving) }
                 try {
-                    FakeTransactionRepository.add(
-                        Transaction(
-                            title = current.note.ifBlank { "Giao dịch" },
-                            category = "Khác",      // tạm thời hardcode — màn Categories sẽ làm thật ở Giai đoạn 7
-                            date = "Hôm nay",       // tạm thời hardcode — xử lý ngày thật khi có Room (Giai đoạn 5)
-                            amount = "${current.amount}đ",
-                            isExpense = current.isExpense
-                        )
+                    repository.add(
+                        amount = current.amount.toDouble(),
+                        note = current.note,
+                        isExpense = current.isExpense
                     )
+
                     _uiState.update { AddTransactionUiState() }
-                }catch (e: IOException){
+                }catch (e: Exception){
                     _uiState.update { current -> current.copy(saveStatus = SaveStatus.Error(e.message ?: "Có lỗi xảy ra")) }
                 }
 

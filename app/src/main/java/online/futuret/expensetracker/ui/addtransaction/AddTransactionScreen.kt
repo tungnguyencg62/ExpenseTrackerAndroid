@@ -19,13 +19,20 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import online.futuret.expensetracker.FinanceTrackerApplication
+import online.futuret.expensetracker.di.ViewModelFactory
 
 @Composable
-fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel()) {
+fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel(
+    factory = ViewModelFactory(
+        (LocalContext.current.applicationContext as FinanceTrackerApplication).repository
+    )
+)) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
 

@@ -37,17 +37,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        lifecycleScope.launch {
-            val database = (application as FinanceTrackerApplication).database
-            database.transactionDao().insert(
-                TransactionEntity(
-                    amount = 100000.0,
-                    note = "Test Room",
-                    isExpense = true,
-                    date = System.currentTimeMillis()
-                )
-            )
-        }
+
         setContent {
             ExpenseTrackerTheme {
                 AppNavigation()
