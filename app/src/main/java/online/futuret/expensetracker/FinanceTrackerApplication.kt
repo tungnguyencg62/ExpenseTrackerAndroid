@@ -10,6 +10,8 @@ class FinanceTrackerApplication: Application() {
             applicationContext,
             AppDatabase::class.java,
             "finance_tracker.db"
-        ).build()
+        )
+            .fallbackToDestructiveMigration(true)
+            .build()
     }
 }
