@@ -8,10 +8,27 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.TransactionRepository
 
-class AddTransactionViewModel(private val repository: TransactionRepository) : ViewModel() {
+class AddTransactionViewModel(private val repository: TransactionRepository,
+    private val transactionId: Long? = null) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddTransactionUiState())
     val uiState = _uiState.asStateFlow()
+
+    init {
+        if(transactionId != null){
+            viewModelScope.launch {
+                val existing = repository.getById(transactionId)
+                if (existing != null) {
+                    _uiState.update { current -> current.copy(
+                        amount = existing.amount.toLong().toString(),
+                        note = existing.note,
+                        isExpense = existing.isExpense,
+                        editingId = existing.id
+                    ) }
+                }
+            }
+        }
+    }
 
     fun onAmountChange(newAmount: String){
         if (newAmount.isEmpty() || newAmount.all {it.isDigit()}){
@@ -37,11 +54,17 @@ class AddTransactionViewModel(private val repository: TransactionRepository) : V
             viewModelScope.launch {
                 _uiState.update { current -> current.copy(saveStatus = SaveStatus.Saving) }
                 try {
-                    repository.add(
-                        amount = current.amount.toDouble(),
-                        note = current.note,
-                        isExpense = current.isExpense
-                    )
+                    val editingId = current.editingId
+                    if (editingId != null){
+                        repository.update(editingId,current.amount.toDouble(),current.note,current.isExpense)
+                    }else{
+                        repository.add(
+                            amount = current.amount.toDouble(),
+                            note = current.note,
+                            isExpense = current.isExpense
+                        )
+                    }
+
 
                     _uiState.update { AddTransactionUiState() }
                 }catch (e: Exception){

@@ -14,6 +14,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import online.futuret.expensetracker.ui.addtransaction.AddTransactionScreen
 import online.futuret.expensetracker.ui.dashboard.DashboardScreen
 import online.futuret.expensetracker.ui.transactions.TransactionsScreen
@@ -32,8 +33,18 @@ fun AppNavigation() {
             modifier = Modifier.padding(innerPadding)
         ){
             composable(Screen.Dashboard.route){DashboardScreen()}
-            composable(Screen.Transactions.route){TransactionsScreen()}
-            composable(Screen.AddTransaction.route){AddTransactionScreen()}
+            composable(Screen.Transactions.route){TransactionsScreen(
+                onTransactionClick = {id ->
+                    navController.navigate("add_transaction?transactionId=$id")
+                }
+            )}
+            composable(Screen.AddTransaction.route,
+                arguments = listOf(navArgument("transactionId"){
+                    type = androidx.navigation.NavType.LongType
+                    defaultValue = -1L
+                })){backStackEntry ->
+                val id = backStackEntry.arguments?.getLong("transactionId") ?: -1L
+                AddTransactionScreen(transactionId = if(id == -1L) null else id)}
         }
     }
 }

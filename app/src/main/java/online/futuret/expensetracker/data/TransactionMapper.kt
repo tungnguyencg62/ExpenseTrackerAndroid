@@ -11,6 +11,7 @@ private val displayDateFormat = SimpleDateFormat("dd/MM", getDefault())
 
 fun TransactionEntity.toTransaction(): Transaction {
     return Transaction(
+        id = id,
         title = note.ifBlank { "Giao dịch" },
         category = "Khác",
         date = displayDateFormat.format(Date(date)),

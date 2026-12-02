@@ -28,19 +28,23 @@ import online.futuret.expensetracker.FinanceTrackerApplication
 import online.futuret.expensetracker.di.ViewModelFactory
 
 @Composable
-fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel(
+fun AddTransactionScreen(
+    transactionId: Long?,
+    viewModel: AddTransactionViewModel = viewModel(
     factory = ViewModelFactory(
-        (LocalContext.current.applicationContext as FinanceTrackerApplication).repository
+        (LocalContext.current.applicationContext as FinanceTrackerApplication).repository,
+        transactionId
     )
 )) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val isEditing = uiState.editingId != null
 
 
 
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(16.dp)) {
-        Text("Thêm giao dịch", style = MaterialTheme.typography.titleLarge)
+        Text(if (isEditing) "Sửa giao dịch" else "Thêm giao dịch", style = MaterialTheme.typography.titleLarge)
 
 
 
@@ -74,7 +78,7 @@ fun AddTransactionScreen(viewModel: AddTransactionViewModel = viewModel(
                     color = MaterialTheme.colorScheme.onPrimary
                 )
             }else{
-                Text("Lưu")
+                Text(if (isEditing) "Cập nhật" else "Lưu")
             }
 
         }

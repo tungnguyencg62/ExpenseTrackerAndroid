@@ -1,6 +1,7 @@
 package online.futuret.expensetracker.ui.transactions
 
 data class Transaction(
+    val id: Long,
     val title: String,
     val category: String,
     val date: String,
