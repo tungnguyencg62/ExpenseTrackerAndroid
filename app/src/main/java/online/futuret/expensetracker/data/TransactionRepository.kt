@@ -1,0 +1,22 @@
+package online.futuret.expensetracker.data
+
+import kotlinx.coroutines.flow.map
+
+class TransactionRepository(
+    private val dao: TransactionDao
+) {
+
+    fun getAll() = dao.getAll().map { entities -> entities.map { it.toTransaction() } }
+
+    suspend fun add(amount: Double,note: String, isExpense: Boolean){
+        dao.insert(
+            TransactionEntity(
+                amount = amount,
+                note = note,
+                isExpense = isExpense,
+                date = System.currentTimeMillis(),
+
+            )
+        )
+    }
+}
