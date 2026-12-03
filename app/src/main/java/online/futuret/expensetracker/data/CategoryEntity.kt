@@ -9,3 +9,12 @@ data class CategoryEntity(
     val id: Long = 0,
     val name: String
 )
+
+fun defaultCategories(): List<CategoryEntity> = listOf(
+    CategoryEntity(name = "Ăn uống"),
+    CategoryEntity(name = "Di chuyển"),
+    CategoryEntity(name = "Hóa đơn"),
+    CategoryEntity(name = "Giải trí"),
+    CategoryEntity(name = "Lương"),
+    CategoryEntity(name = "Khác")
+)
