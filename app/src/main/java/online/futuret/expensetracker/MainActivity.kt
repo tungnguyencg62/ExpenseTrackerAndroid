@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.TransactionEntity
 import online.futuret.expensetracker.ui.navigation.AppNavigation
@@ -33,6 +34,7 @@ import online.futuret.expensetracker.ui.theme.ExpenseRed
 import online.futuret.expensetracker.ui.theme.ExpenseTrackerTheme
 import online.futuret.expensetracker.ui.theme.IncomeGreen
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

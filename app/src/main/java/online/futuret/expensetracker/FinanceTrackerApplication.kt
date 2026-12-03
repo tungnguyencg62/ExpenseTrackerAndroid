@@ -15,30 +15,4 @@ import online.futuret.expensetracker.data.defaultCategories
 
 
 @HiltAndroidApp
-class FinanceTrackerApplication: Application() {
-
-    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
-    private var instance: AppDatabase? = null
-    val database: AppDatabase by lazy {
-        Room.databaseBuilder(
-            applicationContext,
-            AppDatabase::class.java,
-            "finance_tracker.db"
-        )
-            .fallbackToDestructiveMigration(true)
-            .addCallback(object : RoomDatabase.Callback(){
-                override fun onCreate(db: SupportSQLiteDatabase){
-                    super.onCreate(db)
-                    applicationScope.launch {
-                        instance?.categoryDao()?.insertAll(defaultCategories())
-                    }
-                }
-            })
-            .build()
-            .also { instance = it }
-    }
-    val repository: TransactionRepository by lazy {
-        TransactionRepository(database.transactionDao())
-    }
-}
+class FinanceTrackerApplication: Application()

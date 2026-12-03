@@ -18,21 +18,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
-import online.futuret.expensetracker.FinanceTrackerApplication
-import online.futuret.expensetracker.di.ViewModelFactory
 
 
 @Composable
 fun TransactionsScreen(
-    viewModel: TransactionsViewModel = viewModel(
-        factory = ViewModelFactory(
-            (LocalContext.current.applicationContext as FinanceTrackerApplication).repository
-        )
-    ), onTransactionClick: (Long) -> Unit
+    viewModel: TransactionsViewModel = hiltViewModel(), onTransactionClick: (Long) -> Unit
 ) {
     val transactions by viewModel.transactions.collectAsStateWithLifecycle()
 

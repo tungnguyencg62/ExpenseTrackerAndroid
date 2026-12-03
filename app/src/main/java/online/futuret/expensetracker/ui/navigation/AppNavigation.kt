@@ -43,8 +43,8 @@ fun AppNavigation() {
                     type = androidx.navigation.NavType.LongType
                     defaultValue = -1L
                 })){backStackEntry ->
-                val id = backStackEntry.arguments?.getLong("transactionId") ?: -1L
-                AddTransactionScreen(transactionId = if(id == -1L) null else id)}
+
+                AddTransactionScreen()}
         }
     }
 }
