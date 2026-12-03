@@ -14,6 +14,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.AppDatabase
+import online.futuret.expensetracker.data.CategoryDao
+import online.futuret.expensetracker.data.TransactionDao
 import online.futuret.expensetracker.data.defaultCategories
 import javax.inject.Singleton
 
@@ -46,10 +48,10 @@ object DatabaseModule {
     }
 
     @Provides
-    fun provideTransactionDao(database: AppDatabase) = database.transactionDao()
+    fun provideTransactionDao(database: AppDatabase): TransactionDao = database.transactionDao()
 
     @Provides
-    fun provideCategoryDao(database: AppDatabase) = database.categoryDao()
+    fun provideCategoryDao(database: AppDatabase): CategoryDao = database.categoryDao()
 }
 
 
