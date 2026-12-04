@@ -5,6 +5,7 @@ import androidx.compose.material.icons.filled.Add
 
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LineStyle
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class Screen(val route: String,val label: String, val icon: ImageVector, val navigateRoute: String = route) {
@@ -12,4 +13,5 @@ sealed class Screen(val route: String,val label: String, val icon: ImageVector, 
     object Transactions: Screen("transactions","Giao dịch", Icons.Default.Dashboard)
     object AddTransaction: Screen("add_transaction?transactionId={transactionId}","Thêm",
         Icons.Filled.Add,navigateRoute = "add_transaction")
+    object Categories : Screen("categories","Danh mục", Icons.Default.LineStyle)
 }
