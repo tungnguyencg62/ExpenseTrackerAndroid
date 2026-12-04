@@ -19,6 +19,7 @@ import online.futuret.expensetracker.ui.addtransaction.AddTransactionScreen
 import online.futuret.expensetracker.ui.categories.CategoriesScreen
 import online.futuret.expensetracker.ui.dashboard.DashboardScreen
 import online.futuret.expensetracker.ui.transactions.TransactionsScreen
+import online.futuret.expensetracker.ui.wallets.WalletsScreen
 
 
 @Composable
@@ -38,6 +39,9 @@ fun AppNavigation() {
                 onTransactionClick = {id ->
                     navController.navigate("add_transaction?transactionId=$id")
                 },
+                onManageWalletsClick = {
+                    navController.navigate(Screen.Wallets.route)
+                },
                 onManageCategoriesClick = {
                     navController.navigate(Screen.Categories.route)
                 }
@@ -51,6 +55,7 @@ fun AppNavigation() {
                 AddTransactionScreen()
             }
             composable(Screen.Categories.route){CategoriesScreen(navController = navController)}
+            composable(Screen.Wallets.route){WalletsScreen(navController = navController)}
         }
     }
 }

@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.AppDatabase
 import online.futuret.expensetracker.data.CategoryDao
 import online.futuret.expensetracker.data.TransactionDao
+import online.futuret.expensetracker.data.WalletDao
 import online.futuret.expensetracker.data.defaultCategories
 import javax.inject.Singleton
 
@@ -52,6 +53,9 @@ object DatabaseModule {
 
     @Provides
     fun provideCategoryDao(database: AppDatabase): CategoryDao = database.categoryDao()
+
+    @Provides
+    fun provideWalletDao(database: AppDatabase): WalletDao = database.walletDao()
 }
 
 

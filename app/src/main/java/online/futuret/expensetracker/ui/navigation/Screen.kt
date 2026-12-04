@@ -14,4 +14,6 @@ sealed class Screen(val route: String,val label: String, val icon: ImageVector, 
     object AddTransaction: Screen("add_transaction?transactionId={transactionId}","Thêm",
         Icons.Filled.Add,navigateRoute = "add_transaction")
     object Categories : Screen("categories","Danh mục", Icons.Default.LineStyle)
+    object Wallets : Screen("wallets","Ví", Icons.Default.Dashboard)
+
 }

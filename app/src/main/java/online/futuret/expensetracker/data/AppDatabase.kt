@@ -9,4 +9,6 @@ import androidx.room.RoomDatabase
 abstract class AppDatabase: RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
     abstract fun categoryDao(): CategoryDao
+
+    abstract fun walletDao(): WalletDao
 }

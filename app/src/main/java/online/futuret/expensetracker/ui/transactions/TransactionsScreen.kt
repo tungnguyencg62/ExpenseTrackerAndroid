@@ -8,6 +8,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.AccountBalanceWallet
+import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material3.HorizontalDivider
@@ -33,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun TransactionsScreen(
     viewModel: TransactionsViewModel = hiltViewModel(),
     onTransactionClick: (Long) -> Unit,
+    onManageWalletsClick: () -> Unit,
     onManageCategoriesClick: () -> Unit
 ) {
     val transactions by viewModel.transactions.collectAsStateWithLifecycle()
@@ -42,9 +45,13 @@ fun TransactionsScreen(
             TopAppBar(
                 title = {Text("Giao dịch")},
                 actions = {
+                    IconButton(onClick = onManageWalletsClick) {
+                        Icon(Icons.Default.AccountBalanceWallet, contentDescription = "Ví")
+                    }
                     IconButton(onClick = onManageCategoriesClick) {
                         Icon(Icons.AutoMirrored.Filled.List, contentDescription = "Quản lý danh mục")
                     }
+
                 },
 
             )
