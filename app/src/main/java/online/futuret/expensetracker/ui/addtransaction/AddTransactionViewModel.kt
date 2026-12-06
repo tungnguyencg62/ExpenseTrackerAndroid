@@ -4,8 +4,10 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.TransactionRepository
@@ -18,6 +20,9 @@ class AddTransactionViewModel @Inject constructor(private val repository: Transa
 
     private val _uiState = MutableStateFlow(AddTransactionUiState())
     val uiState = _uiState.asStateFlow()
+
+    private val _saveSuccessEvent = Channel<Unit>(Channel.BUFFERED)
+    val saveSuccessEvent = _saveSuccessEvent.receiveAsFlow()
 
     private val transactionId = savedStateHandle.get<Long>("transactionId")?.takeIf { it != -1L }
 
@@ -74,6 +79,7 @@ class AddTransactionViewModel @Inject constructor(private val repository: Transa
 
 
                     _uiState.update { AddTransactionUiState() }
+                    _saveSuccessEvent.send(Unit)
                 }catch (e: Exception){
                     _uiState.update { current -> current.copy(saveStatus = SaveStatus.Error(e.message ?: "Có lỗi xảy ra")) }
                 }

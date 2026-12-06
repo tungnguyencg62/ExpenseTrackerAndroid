@@ -56,7 +56,16 @@ fun AppNavigation() {
                     defaultValue = -1L
                 })){backStackEntry ->
 
-                AddTransactionScreen()
+                AddTransactionScreen(
+                    onBack = {navController.popBackStack()},
+                    onSaveSuccess = {
+                        navController.navigate(Screen.Transactions.route){
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    }
+                )
             }
             composable(Screen.Categories.route){CategoriesScreen(navController = navController)}
             composable(Screen.Wallets.route){WalletsScreen(navController = navController)}

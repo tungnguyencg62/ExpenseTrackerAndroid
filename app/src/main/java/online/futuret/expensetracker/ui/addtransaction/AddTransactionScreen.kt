@@ -1,5 +1,6 @@
 package online.futuret.expensetracker.ui.addtransaction
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,15 +9,22 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
@@ -26,63 +34,89 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun AddTransactionScreen(
-
-    viewModel: AddTransactionViewModel = hiltViewModel()
+    viewModel: AddTransactionViewModel = hiltViewModel(),
+    onBack: () -> Unit,
+    onSaveSuccess : () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isEditing = uiState.editingId != null
 
-
-
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(16.dp)) {
-        Text(if (isEditing) "Sửa giao dịch" else "Thêm giao dịch", style = MaterialTheme.typography.titleLarge)
-
-
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        TransactionTypeToggle(isExpense = uiState.isExpense, onTypeChange = { viewModel.onTypeChange(it) })
-        Spacer(modifier = Modifier.height(16.dp))
-
-        AmountField(amount = uiState.amount, onAmountChange = {input ->
-            if (input.isEmpty() || input.all { it.isDigit() }) {
-                viewModel.onAmountChange(input)
-            }
-        }, isError = uiState.hasAttemptedSave && !uiState.isAmountValid)
-        Spacer(modifier = Modifier.height(8.dp))
-
-        NoteField(note = uiState.note, onNoteChange = { viewModel.onNoteChange(it) })
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(
-            onClick = {
-                viewModel.onSaveClick()
-
-            },
-            enabled = uiState.saveStatus != SaveStatus.Saving,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            if(uiState.saveStatus == SaveStatus.Saving){
-                CircularProgressIndicator(
-                    modifier = Modifier.size(20.dp),
-                    strokeWidth = 2.dp,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }else{
-                Text(if (isEditing) "Cập nhật" else "Lưu")
-            }
-
+    LaunchedEffect(Unit) {
+        viewModel.saveSuccessEvent.collect {
+            onSaveSuccess()
         }
-        val saveStatus = uiState.saveStatus
-        if (saveStatus is SaveStatus.Error) {
+    }
+
+
+
+    Scaffold(topBar = {
+        TopAppBar(
+            title = { Text(if (isEditing) "Sửa giao dịch" else "Thêm giao dịch") },
+            navigationIcon = {
+                IconButton(onClick = onBack) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Quay lại")
+                }
+            }
+        )
+    }) {innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
+        ) {
             Text(
-                text = saveStatus.message,
-                color = MaterialTheme.colorScheme.error,
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier.padding(top = 8.dp)
+                if (isEditing) "Sửa giao dịch" else "Thêm giao dịch",
+                style = MaterialTheme.typography.titleLarge
             )
+
+
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            TransactionTypeToggle(
+                isExpense = uiState.isExpense,
+                onTypeChange = { viewModel.onTypeChange(it) })
+            Spacer(modifier = Modifier.height(16.dp))
+
+            AmountField(amount = uiState.amount, onAmountChange = { input ->
+                if (input.isEmpty() || input.all { it.isDigit() }) {
+                    viewModel.onAmountChange(input)
+                }
+            }, isError = uiState.hasAttemptedSave && !uiState.isAmountValid)
+            Spacer(modifier = Modifier.height(8.dp))
+
+            NoteField(note = uiState.note, onNoteChange = { viewModel.onNoteChange(it) })
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(
+                onClick = {
+                    viewModel.onSaveClick()
+
+                },
+                enabled = uiState.saveStatus != SaveStatus.Saving,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                if (uiState.saveStatus == SaveStatus.Saving) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                } else {
+                    Text(if (isEditing) "Cập nhật" else "Lưu")
+                }
+
+            }
+            val saveStatus = uiState.saveStatus
+            if (saveStatus is SaveStatus.Error) {
+                Text(
+                    text = saveStatus.message,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
         }
     }
 }
