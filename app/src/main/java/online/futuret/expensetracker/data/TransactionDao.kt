@@ -23,4 +23,23 @@ interface TransactionDao {
 
     @Query("SELECT * FROM transactions WHERE id = :id")
     suspend fun getById(id: Long): TransactionEntity?
+
+
+    @Query("""
+    SELECT COALESCE(SUM(CASE WHEN isExpense = 1 THEN -amount ELSE amount END), 0)
+    FROM transactions
+""")
+    fun getTotalBalance(): Flow<Double>
+
+    @Query("""
+        SELECT COALESCE(SUM(amount), 0) FROM transactions
+    WHERE isExpense = 0 AND strftime('%Y-%m', date / 1000, 'unixepoch') = :yearMonth
+    """)
+    fun getTotalIncomeForMonth(yearMonth: String): Flow<Double>
+
+    @Query("""
+        SELECT COALESCE(SUM(amount), 0) FROM transactions
+    WHERE isExpense = 1 AND strftime('%Y-%m', date / 1000, 'unixepoch') = :yearMonth
+    """)
+    fun getTotalExpenseForMonth(yearMonth: String): Flow<Double>
 }

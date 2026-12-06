@@ -1,7 +1,11 @@
 package online.futuret.expensetracker.data
 
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import javax.inject.Inject
 
 
@@ -39,6 +43,18 @@ class TransactionRepository @Inject constructor(
     }
 
     suspend fun getById(id: Long) = dao.getById(id)
+
+    fun getTotalBalance() = dao.getTotalBalance()
+
+    fun getTotalIncomeForMonth(): Flow<Double> {
+        val yearMonth = SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(Date())
+        return dao.getTotalIncomeForMonth(yearMonth)
+    }
+
+    fun getTotalExpenseForMonth() : Flow<Double> {
+        val yearMonth = SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(Date())
+        return dao.getTotalExpenseForMonth(yearMonth)
+    }
 
 }
 
