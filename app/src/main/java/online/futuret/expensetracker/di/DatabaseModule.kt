@@ -14,6 +14,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import online.futuret.expensetracker.data.AppDatabase
+import online.futuret.expensetracker.data.BudgetDao
 import online.futuret.expensetracker.data.CategoryDao
 import online.futuret.expensetracker.data.TransactionDao
 import online.futuret.expensetracker.data.WalletDao
@@ -56,6 +57,9 @@ object DatabaseModule {
 
     @Provides
     fun provideWalletDao(database: AppDatabase): WalletDao = database.walletDao()
+
+    @Provides
+    fun provideBudgetDao(database: AppDatabase): BudgetDao = database.budgetDao()
 }
 
 

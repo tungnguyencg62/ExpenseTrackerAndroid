@@ -16,6 +16,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import online.futuret.expensetracker.ui.addtransaction.AddTransactionScreen
+import online.futuret.expensetracker.ui.budgets.BudgetsScreen
 import online.futuret.expensetracker.ui.categories.CategoriesScreen
 import online.futuret.expensetracker.ui.dashboard.DashboardScreen
 import online.futuret.expensetracker.ui.transactions.TransactionsScreen
@@ -44,6 +45,9 @@ fun AppNavigation() {
                 },
                 onManageCategoriesClick = {
                     navController.navigate(Screen.Categories.route)
+                },
+                onManageBudgetsClick = {
+                    navController.navigate(Screen.Budgets.route)
                 }
             )}
             composable(Screen.AddTransaction.route,
@@ -56,6 +60,7 @@ fun AppNavigation() {
             }
             composable(Screen.Categories.route){CategoriesScreen(navController = navController)}
             composable(Screen.Wallets.route){WalletsScreen(navController = navController)}
+            composable(Screen.Budgets.route){BudgetsScreen(navController = navController)}
         }
     }
 }
