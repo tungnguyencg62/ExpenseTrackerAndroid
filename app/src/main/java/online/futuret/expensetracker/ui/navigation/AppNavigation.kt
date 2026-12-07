@@ -19,6 +19,7 @@ import online.futuret.expensetracker.ui.addtransaction.AddTransactionScreen
 import online.futuret.expensetracker.ui.budgets.BudgetsScreen
 import online.futuret.expensetracker.ui.categories.CategoriesScreen
 import online.futuret.expensetracker.ui.dashboard.DashboardScreen
+import online.futuret.expensetracker.ui.statistics.StatisticsScreen
 import online.futuret.expensetracker.ui.transactions.TransactionsScreen
 import online.futuret.expensetracker.ui.wallets.WalletsScreen
 
@@ -70,6 +71,7 @@ fun AppNavigation() {
             composable(Screen.Categories.route){CategoriesScreen(navController = navController)}
             composable(Screen.Wallets.route){WalletsScreen(navController = navController)}
             composable(Screen.Budgets.route){BudgetsScreen(navController = navController)}
+            composable(Screen.Statistics.route){StatisticsScreen()}
         }
     }
 }
@@ -79,7 +81,8 @@ fun AppBottomBar(navController: NavController){
     val items = listOf(
         Screen.Dashboard,
         Screen.Transactions,
-        Screen.AddTransaction
+        Screen.AddTransaction,
+        Screen.Statistics
     )
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route

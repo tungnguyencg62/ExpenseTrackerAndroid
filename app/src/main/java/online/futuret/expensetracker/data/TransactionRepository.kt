@@ -56,6 +56,11 @@ class TransactionRepository @Inject constructor(
         return dao.getTotalExpenseForMonth(yearMonth)
     }
 
+    fun getExpenseByCategoryForMonth(): Flow<List<CategorySpending>>{
+        val yearMonth = SimpleDateFormat("yyyy-MM", Locale.getDefault()).format(Date())
+        return dao.getExpenseByCategoryForMonth(yearMonth)
+    }
+
 }
 
 

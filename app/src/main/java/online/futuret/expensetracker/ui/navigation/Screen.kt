@@ -6,6 +6,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LineStyle
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.ui.graphics.vector.ImageVector
 
 sealed class Screen(val route: String,val label: String, val icon: ImageVector, val navigateRoute: String = route) {
@@ -16,6 +17,6 @@ sealed class Screen(val route: String,val label: String, val icon: ImageVector, 
     object Categories : Screen("categories","Danh mục", Icons.Default.LineStyle)
     object Wallets : Screen("wallets","Ví", Icons.Default.Dashboard)
     object Budgets : Screen("budgets","Ngân sách", Icons.Default.Dashboard)
-
+    object Statistics : Screen("statistics", "Thống kê", Icons.Rounded.BarChart)
 
 }
